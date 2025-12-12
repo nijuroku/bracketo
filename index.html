@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Brackets con Staff Fantasma</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-ghost"></i> Generador de Brackets con Staff Fantasma</h1>
+            <p class="subtitle">Formato rápido: cada participante juega contra otro o contra el Staff</p>
+        </header>
+
+        <div class="app-description">
+            <h2>¿Cómo funciona? (Formato con Staff Fantasma)</h2>
+            <div class="ghost-match-info">
+                <h4><i class="fas fa-ghost"></i> Sistema de Staff Fantasma</h4>
+                <p>Cuando un participante no tiene pareja en una ronda, juega contra <strong>"el Staff"</strong> (un oponente fantasma). El participante puede ganar puntos, pero el Staff siempre tiene puntos fijos.</p>
+            </div>
+            <ul>
+                <li><strong>Fase de grupos (Rápida):</strong> Cada participante juega una vez por ronda, contra otro participante o contra el Staff.</li>
+                <li><strong>Staff Fantasma:</strong> Puntos predefinidos para el Staff (puedes elegir entre 0, 5, 10 o 15 puntos).</li>
+                <li><strong>Tabla de resultados:</strong> Se muestra una tabla con los puntos acumulados por cada participante.</li>
+                <li><strong>Fase eliminatoria:</strong> Selecciona participantes de la tabla para crear un bracket de eliminación directa.</li>
+                <li><strong>Resultados finales:</strong> Al finalizar la fase eliminatoria, se muestra una tabla con los puntos obtenidos en esta fase.</li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <!-- Panel de configuración -->
+            <div class="panel">
+                <h2><i class="fas fa-cog"></i> Configuración del Torneo</h2>
+                
+                <div class="form-group">
+                    <label for="participant-name">Agregar Participante</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="participant-name" placeholder="Nombre del participante">
+                        <button id="add-participant" style="width: auto;">
+                            <i class="fas fa-plus"></i> Agregar
+                        </button>
+                    </div>
+                    <div id="participants-list"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Cantidad de Rondas (Fase de Grupos)</label>
+                    <div class="rounds-counter">
+                        <button class="round-btn" id="decrease-rounds">-</button>
+                        <div id="rounds-value">3</div>
+                        <button class="round-btn" id="increase-rounds">+</button>
+                    </div>
+                    <small>Define cuántas rondas se jugarán en la fase de grupos</small>
+                </div>
+
+                <div class="staff-settings">
+                    <h4><i class="fas fa-ghost"></i> Configuración del Staff Fantasma</h4>
+                    <p>Puntos fijos para el Staff (cuando un participante no tiene oponente):</p>
+                    <div class="staff-points-options">
+                        <label>
+                            <input type="radio" name="staff-points" value="0" checked> 0 pts (Fácil)
+                        </label>
+                        <label>
+                            <input type="radio" name="staff-points" value="5"> 5 pts (Normal)
+                        </label>
+                        <label>
+                            <input type="radio" name="staff-points" value="10"> 10 pts (Difícil)
+                        </label>
+                        <label>
+                            <input type="radio" name="staff-points" value="15"> 15 pts (Muy difícil)
+                        </label>
+                    </div>
+                </div>
+
+                <button id="create-bracket" class="secondary">
+                    <i class="fas fa-bolt"></i> Crear Bracket con Staff Fantasma
+                </button>
+            </div>
+
+            <!-- Panel del bracket -->
+            <div class="panel">
+                <h2><i class="fas fa-list-ol"></i> Brackets del Torneo</h2>
+                
+                <div id="status-message" class="status-message hidden"></div>
+                
+                <div id="group-stage-container">
+                    <!-- Aquí se generará el bracket de fase de grupos -->
+                </div>
+                
+                <div id="results-container" class="hidden">
+                    <h3><i class="fas fa-table"></i> Tabla de Resultados - Fase de Grupos</h3>
+                    <div class="table-container">
+                        <table id="results-table">
+                            <thead>
+                                <tr>
+                                    <th class="check-column">Seleccionar</th>
+                                    <th>Participante</th>
+                                    <th>Puntos Totales</th>
+                                    <th>Partidos Ganados</th>
+                                    <th>Partidos Jugados</th>
+                                    <th>Vs Staff</th>
+                                </tr>
+                            </thead>
+                            <tbody id="results-table-body">
+                                <!-- Los resultados se agregarán aquí -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 20px;">
+                        <button id="create-elimination" class="elimination">
+                            <i class="fas fa-forward"></i> Crear Bracket de Fase Eliminatoria
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="elimination-stage-container" class="hidden">
+                    <!-- Aquí se generará el bracket de fase eliminatoria -->
+                </div>
+                
+                <div id="elimination-results-container" class="hidden">
+                    <h3><i class="fas fa-award"></i> Resultados Finales - Fase Eliminatoria</h3>
+                    <div class="table-container">
+                        <table id="elimination-results-table">
+                            <thead>
+                                <tr>
+                                    <th>Participante</th>
+                                    <th>Posición</th>
+                                    <th>Puntos en Eliminatoria</th>
+                                </tr>
+                            </thead>
+                            <tbody id="elimination-results-table-body">
+                                <!-- Los resultados de la eliminatoria se agregarán aquí -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Aplicación de Brackets Rápidos con Staff Fantasma | Formato: 1 partido por participante por ronda</p>
+            <p>© 2023 - Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
